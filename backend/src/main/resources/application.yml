@@ -1,0 +1,48 @@
+spring:
+  application:
+    name: rag-chatbot
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:ragchatbot}
+    username: ${DB_USER:raguser}
+    password: ${DB_PASSWORD:ragpass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+ollama:
+  base-url: ${OLLAMA_BASE_URL:http://localhost:11434}
+  chat-model: ${OLLAMA_CHAT_MODEL:qwen3}
+  embedding-model: ${OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+
+# Configuração do Ollama via LangChain4j (ChatLanguageModel auto-configured)
+langchain4j:
+  ollama:
+    chat-model:
+      base-url: ${ollama.base-url}
+      model-name: ${ollama.chat-model}
+      temperature: 0.7
+      timeout: 120s
+
+# Configurações da aplicação
+rag:
+  chunk-size: ${RAG_CHUNK_SIZE:500}
+  chunk-overlap: ${RAG_CHUNK_OVERLAP:50}
+  top-k: ${RAG_TOP_K:5}
+  similarity-threshold: ${RAG_SIMILARITY_THRESHOLD:0.6}
+  documents-path: classpath:documents/
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:your-256-bit-secret-key-here-for-development-only}
+    expiration-ms: 3600000  # 60 minutes default
+
+cors:
+  allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000}

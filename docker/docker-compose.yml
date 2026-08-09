@@ -1,0 +1,116 @@
+# =============================================================================
+# Docker Compose - RAG Chatbot
+# =============================================================================
+# Uso:
+#   Desenvolvimento (apenas infra): cd docker && docker compose up -d
+#   Tudo containerizado:            cd docker && docker compose --profile full up -d
+#
+# Variáveis configuráveis via .env ou linha de comando.
+# Veja .env.example para todas as opções disponíveis.
+# =============================================================================
+
+services:
+  # === INFRAESTRUTURA (default profile) ===
+
+  # PostgreSQL 16 com extensão pgvector para busca vetorial
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: rag-postgres
+    environment:
+      POSTGRES_DB: ${DB_NAME:-ragchatbot}
+      POSTGRES_USER: ${DB_USER:-raguser}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ragpass}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-raguser} -d ${DB_NAME:-ragchatbot}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Servidor Ollama para LLM e Embeddings locais
+  # Remova o bloco 'deploy.resources' abaixo se não tiver GPU NVIDIA.
+  # O Ollama funciona também apenas com CPU.
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  # Serviço one-shot para baixar modelos automaticamente ao iniciar.
+  # Modelos configuráveis via variáveis de ambiente.
+  ollama-pull:
+    image: ollama/ollama:latest
+    container_name: rag-ollama-pull
+    depends_on:
+      - ollama
+    entrypoint: >
+      sh -c "
+        sleep 5 &&
+        ollama pull ${OLLAMA_CHAT_MODEL:-qwen3} &&
+        ollama pull ${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text} &&
+        echo 'Models downloaded successfully!'
+      "
+    environment:
+      - OLLAMA_HOST=http://ollama:11434
+    restart: "no"
+
+  # === APLICAÇÃO (profile: full) ===
+
+  # Backend Spring Boot API (porta 8080)
+  # Depende do PostgreSQL estar healthy e do Ollama estar iniciado.
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    container_name: rag-backend
+    profiles: ["full"]
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_started
+    environment:
+      - DB_HOST=postgres
+      - DB_PORT=5432
+      - DB_NAME=${DB_NAME:-ragchatbot}
+      - DB_USER=${DB_USER:-raguser}
+      - DB_PASSWORD=${DB_PASSWORD:-ragpass}
+      - OLLAMA_BASE_URL=http://ollama:11434
+      - OLLAMA_CHAT_MODEL=${OLLAMA_CHAT_MODEL:-qwen3}
+      - OLLAMA_EMBEDDING_MODEL=${OLLAMA_EMBEDDING_MODEL:-nomic-embed-text}
+      - JWT_SECRET=${JWT_SECRET:-dev-secret-key-change-in-production}
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000,http://frontend:80
+    restart: unless-stopped
+
+  # Frontend React (Nginx servindo build estático, porta 3000)
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    container_name: rag-frontend
+    profiles: ["full"]
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  ollama_data:

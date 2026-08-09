@@ -1,0 +1,547 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Criar projeto React com Vite + TypeScript (`npm create vite@latest frontend -- --template react-ts`)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310313622
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310336812
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310898556
+      }
+    ],
+    "1.2 Configurar vite.config.ts com proxy `/api` → `http://localhost:8080`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310313782
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310907356
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310934728
+      }
+    ],
+    "1.3 Configurar tsconfig.json com strict mode": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310314056
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310938967
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310978648
+      }
+    ],
+    "1.4 Instalar e configurar ESLint + Prettier": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310314198
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310982679
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311089057
+      }
+    ],
+    "1.5 Instalar dependências core: `@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `zod`, `react-router-dom`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310314332
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311093355
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311150697
+      }
+    ],
+    "2.1 Criar diretórios: `src/domain/entities/`, `src/domain/contracts/`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310314591
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311161059
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311218188
+      }
+    ],
+    "2.2 Criar diretórios: `src/application/auth/`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310314767
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311222090
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311264430
+      }
+    ],
+    "2.3 Criar diretórios: `src/infrastructure/http/`, `src/infrastructure/repositories/`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310314959
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311273787
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311379286
+      }
+    ],
+    "2.4 Criar diretórios: `src/presentation/auth/{pages,components,hooks}/`, `src/presentation/shared/{components,hooks}/`, `src/presentation/home/pages/`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310315219
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311383666
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311438588
+      }
+    ],
+    "3.1 Criar `domain/entities/User.ts` (interface User)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310315471
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311448026
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311508982
+      }
+    ],
+    "3.2 Criar `domain/contracts/AuthRepository.ts` (interface)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310315600
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311513194
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311563050
+      }
+    ],
+    "3.3 Criar `infrastructure/http/httpClient.ts` (fetch wrapper + interceptors JWT/401)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310315808
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311567352
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311675475
+      }
+    ],
+    "3.4 Criar `infrastructure/repositories/AuthRepositoryImpl.ts`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310315950
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311679615
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311733332
+      }
+    ],
+    "4.1 Criar `application/auth/LoginUseCase.ts`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310316085
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311762778
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311835560
+      }
+    ],
+    "4.2 Criar `application/auth/RegisterUseCase.ts`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310316200
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311839842
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311889674
+      }
+    ],
+    "5.1 Criar `presentation/auth/hooks/useAuth.ts` com TanStack Query mutations": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310316384
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311898503
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312276300
+      }
+    ],
+    "5.2 Criar `presentation/auth/components/LoginForm.tsx` com React Hook Form + Zod": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310316541
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312280816
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312378266
+      }
+    ],
+    "5.3 Criar `presentation/auth/components/RegisterForm.tsx` com React Hook Form + Zod": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310316671
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312382811
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312449692
+      }
+    ],
+    "5.4 Criar `presentation/auth/pages/LoginPage.tsx`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310316792
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312454105
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312536203
+      }
+    ],
+    "5.5 Implementar redirect após login/401": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310316936
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312541035
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312583249
+      }
+    ],
+    "6.1 Criar `presentation/shared/components/Layout.tsx` (header + sidebar + content)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310317116
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312588469
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312679953
+      }
+    ],
+    "6.2 Criar `presentation/shared/components/Header.tsx`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310317242
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312684445
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312733539
+      }
+    ],
+    "6.3 Criar `presentation/shared/components/Sidebar.tsx` (colapsável < 768px)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310317364
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312738233
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312831762
+      }
+    ],
+    "6.4 Criar `presentation/shared/hooks/useProtectedRoute.ts`": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310317484
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312836621
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312948543
+      }
+    ],
+    "6.5 Configurar rotas em App.tsx com QueryClientProvider + React Router": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310317677
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312953104
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313072536
+      }
+    ],
+    "6.6 Criar `presentation/home/pages/HomePage.tsx` (placeholder)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310317872
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313077235
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313109209
+      }
+    ],
+    "7.1 Instalar e configurar Vitest + React Testing Library + jsdom": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310318072
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313114349
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313241260
+      }
+    ],
+    "7.2 Criar teste smoke: App renderiza sem erro": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310318232
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313245813
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313370440
+      }
+    ],
+    "7.3 Verificar `npm test` funciona": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786310318356
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313374907
+      },
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313404604
+      }
+    ],
+    "1. Inicializar projeto": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311150854
+      }
+    ],
+    "2. Estrutura Clean Architecture": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311438825
+      }
+    ],
+    "3. Domain e Infrastructure": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311733627
+      }
+    ],
+    "4. Application (Use Cases)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786311889815
+      }
+    ],
+    "5. Autenticação (Presentation)": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786312583390
+      }
+    ],
+    "6. Layout e Navegação": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313109515
+      }
+    ],
+    "7. Testes": [
+      {
+        "executionId": "36b13d4a-044c-4bcb-91e7-9ce0872bea65",
+        "chatSessionId": "sess_a9e7f498-0ef2-4e4a-bd47-c3b3abaf6bec",
+        "timestamp": 1786313404812
+      }
+    ]
+  }
+}
