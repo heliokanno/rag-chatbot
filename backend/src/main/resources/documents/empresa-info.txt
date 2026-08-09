@@ -1,0 +1,35 @@
+Documento: Informações da Empresa TechCorp
+
+A TechCorp é uma empresa de tecnologia fundada em 2020, especializada em soluções de inteligência artificial e automação.
+
+Missão: Democratizar o acesso à inteligência artificial para empresas de todos os portes.
+
+Produtos e Serviços:
+- TechBot: Chatbot inteligente para atendimento ao cliente, com suporte a múltiplos idiomas.
+- TechAnalytics: Plataforma de análise de dados com machine learning integrado.
+- TechAutomate: Ferramenta de automação de processos empresariais usando IA.
+
+Equipe:
+- CEO: Maria Silva
+- CTO: João Santos
+- Head de IA: Ana Costa
+
+Contato:
+- E-mail: contato@techcorp.com.br
+- Telefone: (11) 99999-0000
+- Endereço: Av. Paulista, 1000 - São Paulo/SP
+
+Horário de Funcionamento:
+- Segunda a sexta: 9h às 18h
+- Sábado: 9h às 13h
+- Domingo e feriados: Fechado
+
+Política de Suporte:
+- Tempo de resposta para clientes premium: até 2 horas
+- Tempo de resposta para clientes padrão: até 24 horas
+- Suporte técnico disponível via chat, e-mail e telefone
+
+Planos e Preços:
+- Plano Starter: R$ 99/mês - até 1.000 interações
+- Plano Business: R$ 299/mês - até 10.000 interações
+- Plano Enterprise: Sob consulta - interações ilimitadas
