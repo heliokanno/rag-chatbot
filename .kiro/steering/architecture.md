@@ -264,6 +264,7 @@ A arquitetura permite evoluir para (sem grandes refatorações):
 
 ## Referências
 
-- Design da Knowledge Platform: #[[file:.kiro/specs/knowledge-platform/design.md]]
+- Design da Knowledge Platform (Backend): #[[file:.kiro/specs/backend/002-knowledge-platform/design.md]]
+- Design da Knowledge Platform (Frontend): #[[file:.kiro/specs/frontend/002-knowledge-platform/design.md]]
 - Configuração: #[[file:backend/src/main/resources/application.yml]]
 - Docker: #[[file:docker/docker-compose.yml]]

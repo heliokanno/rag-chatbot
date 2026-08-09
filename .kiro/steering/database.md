@@ -28,9 +28,12 @@ Migrações existentes (V1–V5, da plataforma original):
 - `V4__create_documents_table.sql`
 - `V5__enable_pgvector_extension.sql`
 
-Novas migrações (Knowledge Platform, a partir de V6):
-- `V6__create_knowledge_documents_table.sql`
-- `V7__update_embeddings_metadata.sql`
+Novas migrações (a partir de V6):
+- `V6__alter_timestamp_to_timestamptz.sql`
+
+Migrações futuras (Knowledge Platform):
+- `V7__create_knowledge_documents_table.sql`
+- `V8__update_embeddings_metadata.sql`
 
 ### Regras para Novas Migrações
 
@@ -46,9 +49,9 @@ Novas migrações (Knowledge Platform, a partir de V6):
 | Tabela | Descrição |
 |--------|-----------|
 | `users` | Usuários da plataforma (id, username, password_hash, created_at) |
-| `conversations` | Conversas por usuário (id UUID, user_id, title, created_at, updated_at) |
+| `conversations` | Conversas por usuário (id UUID, user_id, created_at, last_message_at) |
 | `messages` | Mensagens de chat (id, conversation_id, role, content, created_at) |
-| `documents` | Registro de documentos ingeridos por upload (id, user_id, filename, segment_count, created_at) |
+| `documents` | Registro de documentos ingeridos por upload (id, user_id, filename, segment_count, ingested_at) |
 | `embeddings` | Tabela gerenciada pelo LangChain4j PgVector (embedding_id, embedding, text, metadata) |
 
 ## Tabelas Novas (Knowledge Platform)
