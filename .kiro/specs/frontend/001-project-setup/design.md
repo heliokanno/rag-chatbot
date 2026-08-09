@@ -2,7 +2,7 @@
 
 ## Overview
 
-Criação do projeto React com TypeScript e Vite. Setup mínimo funcional: autenticação, layout, navegação e API client. Sem funcionalidades de Knowledge Platform (essas ficam na `002`).
+Criação do projeto React com TypeScript e Vite seguindo Clean Architecture. Setup mínimo funcional: autenticação, layout, navegação, TanStack Query e API client. Sem funcionalidades de Knowledge Platform (essas ficam na `002`).
 
 ## Stack
 
@@ -10,39 +10,54 @@ Criação do projeto React com TypeScript e Vite. Setup mínimo funcional: auten
 - TypeScript (strict mode)
 - Vite 5+
 - React Router 6+
+- TanStack Query
+- React Hook Form + Zod
 - Vitest + React Testing Library
 - ESLint + Prettier
 
-## Estrutura
+## Estrutura Clean Architecture
 
 ```
 frontend/
 ├── public/
 ├── src/
-│   ├── components/
-│   │   ├── Layout/
-│   │   │   ├── Layout.tsx          # Shell principal (header + sidebar + content)
-│   │   │   ├── Header.tsx
-│   │   │   └── Sidebar.tsx
-│   │   └── Common/
-│   │       ├── Button.tsx
-│   │       ├── Input.tsx
-│   │       └── Loading.tsx
-│   ├── pages/
-│   │   ├── LoginPage.tsx
-│   │   └── HomePage.tsx            # Placeholder (será Chat na 002)
-│   ├── hooks/
-│   │   └── useAuth.ts
-│   ├── services/
-│   │   ├── api.ts                  # Base HTTP client
-│   │   └── authService.ts          # login(), register()
-│   ├── types/
-│   │   └── auth.ts                 # LoginRequest, LoginResponse, etc.
-│   ├── contexts/
-│   │   └── AuthContext.tsx         # Provider + hook useAuth
-│   ├── utils/
-│   │   └── token.ts               # getToken, setToken, removeToken
-│   ├── App.tsx                     # Routes + AuthProvider
+│   ├── domain/                     # Entidades e contratos de domínio
+│   │   ├── entities/
+│   │   │   └── User.ts            # Interface User
+│   │   └── contracts/
+│   │       └── AuthRepository.ts  # Interface do repositório de auth
+│   ├── application/                # Use Cases
+│   │   └── auth/
+│   │       ├── LoginUseCase.ts
+│   │       └── RegisterUseCase.ts
+│   ├── infrastructure/             # Clients HTTP, adaptadores de API
+│   │   ├── http/
+│   │   │   └── httpClient.ts      # Base HTTP client com interceptors
+│   │   └── repositories/
+│   │       └── AuthRepositoryImpl.ts  # Implementação do contrato
+│   ├── presentation/               # Pages, Components, Hooks
+│   │   ├── auth/
+│   │   │   ├── pages/
+│   │   │   │   └── LoginPage.tsx
+│   │   │   ├── components/
+│   │   │   │   ├── LoginForm.tsx
+│   │   │   │   └── RegisterForm.tsx
+│   │   │   └── hooks/
+│   │   │       └── useAuth.ts
+│   │   ├── shared/
+│   │   │   ├── components/
+│   │   │   │   ├── Layout.tsx
+│   │   │   │   ├── Header.tsx
+│   │   │   │   ├── Sidebar.tsx
+│   │   │   │   ├── Button.tsx
+│   │   │   │   ├── Input.tsx
+│   │   │   │   └── Loading.tsx
+│   │   │   └── hooks/
+│   │   │       └── useProtectedRoute.ts
+│   │   └── home/
+│   │       └── pages/
+│   │           └── HomePage.tsx    # Placeholder (será Chat na 002)
+│   ├── App.tsx                     # Routes + Providers
 │   └── main.tsx                    # Entry point
 ├── index.html
 ├── package.json
@@ -73,23 +88,39 @@ export default defineConfig({
 });
 ```
 
-## AuthContext
+## Domain Layer
 
 ```typescript
-interface AuthContextType {
-  token: string | null;
-  user: { username: string } | null;
-  isAuthenticated: boolean;
-  login: (username: string, password: string) => Promise<void>;
-  register: (username: string, password: string) => Promise<void>;
-  logout: () => void;
+// domain/entities/User.ts
+export interface User {
+  username: string;
+}
+
+// domain/contracts/AuthRepository.ts
+export interface AuthRepository {
+  login(username: string, password: string): Promise<{ token: string; username: string }>;
+  register(username: string, password: string): Promise<{ id: number; username: string }>;
 }
 ```
 
-## API Client (services/api.ts)
+## Application Layer (Use Cases)
 
 ```typescript
-const api = {
+// application/auth/LoginUseCase.ts
+export class LoginUseCase {
+  constructor(private readonly authRepository: AuthRepository) {}
+
+  async execute(username: string, password: string): Promise<{ token: string; username: string }> {
+    return this.authRepository.login(username, password);
+  }
+}
+```
+
+## Infrastructure Layer
+
+```typescript
+// infrastructure/http/httpClient.ts
+const httpClient = {
   async request<T>(endpoint: string, options?: RequestInit): Promise<T> {
     const token = getToken();
     const headers: HeadersInit = { 'Content-Type': 'application/json' };
@@ -106,18 +137,54 @@ const api = {
     if (!response.ok) throw new Error(await response.text());
     return response.json();
   },
-  get: <T>(url: string) => api.request<T>(url),
-  post: <T>(url: string, body: unknown) => api.request<T>(url, { method: 'POST', body: JSON.stringify(body) }),
 };
+```
+
+## Presentation Layer — Auth Hook com TanStack Query
+
+```typescript
+// presentation/auth/hooks/useAuth.ts
+import { useMutation } from '@tanstack/react-query';
+
+export function useLogin() {
+  return useMutation({
+    mutationFn: ({ username, password }: LoginFormData) =>
+      loginUseCase.execute(username, password),
+    onSuccess: (data) => {
+      setToken(data.token);
+      navigate('/home');
+    },
+  });
+}
+```
+
+## Validação com Zod
+
+```typescript
+// presentation/auth/components/LoginForm.tsx
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+
+const loginSchema = z.object({
+  username: z.string().min(3).max(50),
+  password: z.string().min(8),
+});
+
+type LoginFormData = z.infer<typeof loginSchema>;
 ```
 
 ## Rotas
 
 ```typescript
-<Routes>
-  <Route path="/" element={<LoginPage />} />
-  <Route element={<ProtectedRoute />}>
-    <Route path="/home" element={<Layout><HomePage /></Layout>} />
-  </Route>
-</Routes>
+<QueryClientProvider client={queryClient}>
+  <Routes>
+    <Route path="/" element={<LoginPage />} />
+    <Route element={<ProtectedRoute />}>
+      <Route element={<Layout />}>
+        <Route path="/home" element={<HomePage />} />
+      </Route>
+    </Route>
+  </Routes>
+</QueryClientProvider>
 ```

@@ -2,74 +2,135 @@
 
 ## Introduction
 
-Setup inicial do frontend React com TypeScript e Vite no diretório `frontend/`. Inclui estrutura de diretórios, configuração de proxy para o backend, autenticação básica (login/register) e layout base da aplicação.
+Setup inicial do frontend React com TypeScript e Vite no diretório `frontend/`. Segue Clean Architecture com camadas domain/application/infrastructure/presentation. Inclui configuração de TanStack Query, React Hook Form + Zod, autenticação básica (login/register) e layout base da aplicação.
 
 ---
 
 ## Requirements
 
-### Requirement 1: Projeto React com Vite
+### Projeto React com Vite
 
-1. O frontend DEVE ser uma aplicação React 18+ com TypeScript.
-2. Bundler: Vite.
-3. Diretório: `frontend/` na raiz do monorepo.
-4. `npm install && npm run dev` DEVE iniciar o dev server na porta 5173.
-5. `npm run build` DEVE gerar build de produção em `frontend/dist/`.
+WHEN creating the frontend application
+THE SYSTEM SHALL use React 18+ with TypeScript and Vite as bundler
 
-### Requirement 2: Proxy para Backend
+WHEN organizing the frontend in the monorepo
+THE SYSTEM SHALL place all files inside `frontend/`
 
-1. O Vite DEVE fazer proxy de `/api/*` para `http://localhost:8080`.
-2. A base URL da API DEVE ser configurável via `VITE_API_URL`.
-3. Em produção, o frontend DEVE comunicar-se com a API via URL configurada.
+WHEN a developer runs `npm install && npm run dev`
+THE SYSTEM SHALL start the dev server on port 5173
 
-### Requirement 3: Estrutura de Diretórios
+WHEN a developer runs `npm run build`
+THE SYSTEM SHALL generate a production build in `frontend/dist/`
 
-1. O projeto DEVE seguir a estrutura:
-   ```
-   frontend/src/
-   ├── components/      # Componentes reutilizáveis
-   ├── pages/           # Páginas/rotas
-   ├── hooks/           # Custom hooks
-   ├── services/        # API clients
-   ├── types/           # Interfaces TypeScript
-   ├── contexts/        # React Contexts
-   ├── utils/           # Funções utilitárias
-   ├── App.tsx
-   └── main.tsx
-   ```
-2. Configuração de linting (ESLint) e formatação (Prettier) incluída.
-3. TypeScript strict mode habilitado.
+### Proxy para Backend
 
-### Requirement 4: Autenticação
+WHEN the dev server receives requests to `/api/*`
+THE SYSTEM SHALL proxy them to `http://localhost:8080`
 
-1. DEVE existir uma página de Login com campos username e password.
-2. DEVE existir uma página/seção de Registro com campos username e password.
-3. Validação client-side: username 3-50 chars, password ≥ 8 chars.
-4. Após login/registro com sucesso, redirecionar para página principal.
-5. Token JWT armazenado via AuthContext (em memória + localStorage para persistência).
-6. Todas as requests autenticadas DEVEM incluir header `Authorization: Bearer <token>`.
-7. Ao receber 401, redirecionar para login.
+WHEN configuring the API base URL
+THE SYSTEM SHALL read from `VITE_API_URL` environment variable
 
-### Requirement 5: Layout e Navegação
+WHEN running in production
+THE SYSTEM SHALL communicate with the API via the configured URL
 
-1. DEVE existir um layout base com header e sidebar/menu.
-2. React Router para navegação entre páginas.
-3. Rotas protegidas (requerem autenticação) vs rotas públicas (login/register).
-4. Layout responsivo (320px a 1920px).
-5. Sidebar colapsável em viewports menores que 768px.
+### Estrutura Clean Architecture
 
-### Requirement 6: API Client
+WHEN organizing the frontend source code
+THE SYSTEM SHALL follow Clean Architecture with layers: domain/, application/, infrastructure/, presentation/
 
-1. Criar service base (`services/api.ts`) com interceptors para:
-   - Adicionar token JWT automaticamente.
-   - Tratar 401 → redirect login.
-   - Tratar erros de rede.
-2. Usar fetch API ou Axios.
-3. Tipagem completa das responses com interfaces TypeScript.
+WHEN defining domain entities and contracts
+THE SYSTEM SHALL place them in `src/domain/`
 
-### Requirement 7: Testes
+WHEN implementing use cases
+THE SYSTEM SHALL place them in `src/application/`
 
-1. Configurar Vitest como test runner.
-2. Configurar React Testing Library.
-3. Ao menos 1 teste de smoke (App renderiza sem erro).
-4. `npm test` DEVE executar os testes.
+WHEN implementing HTTP clients and API adapters
+THE SYSTEM SHALL place them in `src/infrastructure/`
+
+WHEN implementing pages, components, and hooks
+THE SYSTEM SHALL place them in `src/presentation/<feature>/`
+
+WHEN the presentation layer needs data from APIs
+THE SYSTEM SHALL access it through use cases only (never directly calling infrastructure)
+
+WHEN configuring code quality tools
+THE SYSTEM SHALL include ESLint and Prettier
+
+WHEN configuring TypeScript
+THE SYSTEM SHALL enable strict mode
+
+### Dependências Core
+
+WHEN managing remote server state
+THE SYSTEM SHALL use TanStack Query
+
+WHEN handling forms
+THE SYSTEM SHALL use React Hook Form with Zod for validation
+
+WHEN navigating between pages
+THE SYSTEM SHALL use React Router
+
+### Autenticação
+
+WHEN a user accesses the login page
+THE SYSTEM SHALL display fields for username and password
+
+WHEN a user accesses the registration section
+THE SYSTEM SHALL display fields for username and password
+
+WHEN validating user input on the client
+THE SYSTEM SHALL use Zod schemas enforcing username 3-50 chars and password ≥ 8 chars
+
+WHEN login or registration succeeds
+THE SYSTEM SHALL redirect to the main page
+
+WHEN storing the JWT token
+THE SYSTEM SHALL use AuthContext (in memory + localStorage for persistence)
+
+WHEN making authenticated requests
+THE SYSTEM SHALL include header `Authorization: Bearer <token>`
+
+WHEN receiving a 401 response
+THE SYSTEM SHALL redirect to the login page
+
+### Layout e Navegação
+
+WHEN displaying the application
+THE SYSTEM SHALL show a base layout with header and sidebar/menu
+
+WHEN navigating between pages
+THE SYSTEM SHALL use React Router
+
+WHEN a non-authenticated user tries to access protected routes
+THE SYSTEM SHALL redirect to login
+
+WHEN rendering on viewports from 320px to 1920px
+THE SYSTEM SHALL display a responsive layout
+
+WHEN the viewport is smaller than 768px
+THE SYSTEM SHALL collapse the sidebar
+
+### API Client (Infrastructure Layer)
+
+WHEN making HTTP requests to the backend
+THE SYSTEM SHALL use an HTTP client in `src/infrastructure/` with interceptors for JWT token, 401 handling, and network errors
+
+WHEN managing remote state in the presentation layer
+THE SYSTEM SHALL use TanStack Query hooks wrapping the infrastructure clients
+
+WHEN typing API responses
+THE SYSTEM SHALL use TypeScript interfaces defined in `src/domain/`
+
+### Testes
+
+WHEN configuring the test runner
+THE SYSTEM SHALL use Vitest
+
+WHEN configuring component testing
+THE SYSTEM SHALL use React Testing Library
+
+WHEN running the test suite
+THE SYSTEM SHALL include at least 1 smoke test (App renders without error)
+
+WHEN a developer runs `npm test`
+THE SYSTEM SHALL execute all tests

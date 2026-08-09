@@ -9,38 +9,47 @@ Pré-requisito: diretório `frontend/` criado na raiz do monorepo.
   - [ ] 1.2 Configurar vite.config.ts com proxy `/api` → `http://localhost:8080`
   - [ ] 1.3 Configurar tsconfig.json com strict mode
   - [ ] 1.4 Instalar e configurar ESLint + Prettier
-  - _Requirements: 1.1, 1.2, 1.3, 1.4, 3.2, 3.3_
+  - [ ] 1.5 Instalar dependências core: `@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `zod`, `react-router-dom`
+  - _Requirements: Projeto React com Vite, Proxy para Backend, Dependências Core_
 
-- [ ] 2. Estrutura de diretórios
-  - [ ] 2.1 Criar diretórios: components/, pages/, hooks/, services/, types/, contexts/, utils/
-  - [ ] 2.2 Criar componentes base: Button, Input, Loading
-  - _Requirements: 3.1_
+- [ ] 2. Estrutura Clean Architecture
+  - [ ] 2.1 Criar diretórios: `src/domain/entities/`, `src/domain/contracts/`
+  - [ ] 2.2 Criar diretórios: `src/application/auth/`
+  - [ ] 2.3 Criar diretórios: `src/infrastructure/http/`, `src/infrastructure/repositories/`
+  - [ ] 2.4 Criar diretórios: `src/presentation/auth/{pages,components,hooks}/`, `src/presentation/shared/{components,hooks}/`, `src/presentation/home/pages/`
+  - _Requirements: Estrutura Clean Architecture_
 
-- [ ] 3. API Client
-  - [ ] 3.1 Criar `services/api.ts` com fetch wrapper + interceptors
-  - [ ] 3.2 Criar `utils/token.ts` (getToken, setToken, removeToken)
-  - [ ] 3.3 Criar `types/auth.ts` (interfaces)
-  - [ ] 3.4 Criar `services/authService.ts` (login, register)
-  - _Requirements: 2.1, 2.2, 2.3, 6.1, 6.2, 6.3_
+- [ ] 3. Domain e Infrastructure
+  - [ ] 3.1 Criar `domain/entities/User.ts` (interface User)
+  - [ ] 3.2 Criar `domain/contracts/AuthRepository.ts` (interface)
+  - [ ] 3.3 Criar `infrastructure/http/httpClient.ts` (fetch wrapper + interceptors JWT/401)
+  - [ ] 3.4 Criar `infrastructure/repositories/AuthRepositoryImpl.ts`
+  - _Requirements: API Client (Infrastructure Layer), Estrutura Clean Architecture_
 
-- [ ] 4. Autenticação
-  - [ ] 4.1 Criar `contexts/AuthContext.tsx` (provider + hook)
-  - [ ] 4.2 Criar `pages/LoginPage.tsx` (login + register forms)
-  - [ ] 4.3 Implementar validação client-side
-  - [ ] 4.4 Implementar redirect após login/401
-  - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7_
+- [ ] 4. Application (Use Cases)
+  - [ ] 4.1 Criar `application/auth/LoginUseCase.ts`
+  - [ ] 4.2 Criar `application/auth/RegisterUseCase.ts`
+  - _Requirements: Estrutura Clean Architecture_
 
-- [ ] 5. Layout e Navegação
-  - [ ] 5.1 Instalar react-router-dom
-  - [ ] 5.2 Criar `components/Layout/Layout.tsx` (header + sidebar + content area)
-  - [ ] 5.3 Criar ProtectedRoute component
-  - [ ] 5.4 Configurar rotas em App.tsx
-  - [ ] 5.5 Criar `pages/HomePage.tsx` (placeholder)
-  - [ ] 5.6 Tornar layout responsivo (sidebar colapsável < 768px)
-  - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
+- [ ] 5. Autenticação (Presentation)
+  - [ ] 5.1 Criar `presentation/auth/hooks/useAuth.ts` com TanStack Query mutations
+  - [ ] 5.2 Criar `presentation/auth/components/LoginForm.tsx` com React Hook Form + Zod
+  - [ ] 5.3 Criar `presentation/auth/components/RegisterForm.tsx` com React Hook Form + Zod
+  - [ ] 5.4 Criar `presentation/auth/pages/LoginPage.tsx`
+  - [ ] 5.5 Implementar redirect após login/401
+  - _Requirements: Autenticação, Dependências Core_
 
-- [ ] 6. Testes
-  - [ ] 6.1 Instalar e configurar Vitest + React Testing Library + jsdom
-  - [ ] 6.2 Criar teste smoke: App renderiza sem erro
-  - [ ] 6.3 Verificar `npm test` funciona
-  - _Requirements: 7.1, 7.2, 7.3, 7.4_
+- [ ] 6. Layout e Navegação
+  - [ ] 6.1 Criar `presentation/shared/components/Layout.tsx` (header + sidebar + content)
+  - [ ] 6.2 Criar `presentation/shared/components/Header.tsx`
+  - [ ] 6.3 Criar `presentation/shared/components/Sidebar.tsx` (colapsável < 768px)
+  - [ ] 6.4 Criar `presentation/shared/hooks/useProtectedRoute.ts`
+  - [ ] 6.5 Configurar rotas em App.tsx com QueryClientProvider + React Router
+  - [ ] 6.6 Criar `presentation/home/pages/HomePage.tsx` (placeholder)
+  - _Requirements: Layout e Navegação_
+
+- [ ] 7. Testes
+  - [ ] 7.1 Instalar e configurar Vitest + React Testing Library + jsdom
+  - [ ] 7.2 Criar teste smoke: App renderiza sem erro
+  - [ ] 7.3 Verificar `npm test` funciona
+  - _Requirements: Testes_

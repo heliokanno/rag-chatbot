@@ -8,53 +8,103 @@ Configuração do Docker Compose no diretório `docker/` para suportar o monorep
 
 ## Requirements
 
-### Requirement 1: Estrutura
+### Estrutura
 
-1. O arquivo `docker-compose.yml` DEVE residir em `docker/`.
-2. O diretório `docker/` DEVE conter configs auxiliares (ex: `nginx/` para frontend em produção).
-3. `cd docker && docker compose up -d` DEVE subir toda a infraestrutura necessária para desenvolvimento.
+WHEN organizing Docker configuration in the monorepo
+THE SYSTEM SHALL place `docker-compose.yml` inside `docker/`
 
-### Requirement 2: PostgreSQL + pgvector
+WHEN auxiliary configs are needed (e.g., nginx for production frontend)
+THE SYSTEM SHALL store them inside `docker/`
 
-1. Imagem: `pgvector/pgvector:pg16`.
-2. Porta: 5432.
-3. Variáveis: `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` configuráveis com defaults.
-4. Volume nomeado `postgres_data` para persistência.
-5. Healthcheck com `pg_isready`.
-6. Restart policy: `unless-stopped`.
+WHEN a developer runs `cd docker && docker compose up -d`
+THE SYSTEM SHALL start all infrastructure needed for development
 
-### Requirement 3: Ollama
+### PostgreSQL + pgvector
 
-1. Imagem: `ollama/ollama:latest`.
-2. Porta: 11434.
-3. Volume nomeado `ollama_data` para persistência de modelos.
-4. Suporte a GPU NVIDIA (bloco `deploy.resources` opcional).
-5. DEVE funcionar sem GPU (CPU fallback).
-6. Restart policy: `unless-stopped`.
+WHEN starting the PostgreSQL service
+THE SYSTEM SHALL use image `pgvector/pgvector:pg16`
 
-### Requirement 4: Model Pull
+WHEN exposing PostgreSQL
+THE SYSTEM SHALL use port 5432
 
-1. Serviço one-shot `ollama-pull` que baixa modelos ao iniciar.
-2. Modelos DEVEM ser configuráveis via variáveis de ambiente: `OLLAMA_CHAT_MODEL`, `OLLAMA_EMBEDDING_MODEL`.
-3. Defaults: `qwen3` (chat), `nomic-embed-text` (embedding).
-4. DEVE aguardar Ollama estar disponível antes de baixar.
-5. Restart policy: `no`.
+WHEN configuring PostgreSQL
+THE SYSTEM SHALL read `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD` from environment with defaults
 
-### Requirement 5: Profiles
+WHEN persisting PostgreSQL data
+THE SYSTEM SHALL use a named volume `postgres_data`
 
-1. Profile `full` DEVE incluir serviços `backend` e `frontend` containerizados.
-2. `docker compose up -d` (sem profile) DEVE subir apenas infra (PostgreSQL + Ollama).
-3. `docker compose --profile full up -d` DEVE subir tudo.
-4. Backend: porta 8080, depende de `postgres` (service_healthy).
-5. Frontend: porta 3000, depende de `backend`.
+WHEN checking PostgreSQL health
+THE SYSTEM SHALL use `pg_isready` healthcheck
 
-### Requirement 6: Configurabilidade
+WHEN PostgreSQL stops unexpectedly
+THE SYSTEM SHALL restart automatically (unless-stopped policy)
 
-1. Todas as credenciais DEVEM ter defaults para desenvolvimento.
-2. Variáveis de ambiente DEVEM ser lidas de arquivo `.env` quando presente.
-3. Nenhum secret hardcoded sem possibilidade de override.
+### Ollama
 
-### Requirement 7: Documentação Inline
+WHEN starting the Ollama service
+THE SYSTEM SHALL use image `ollama/ollama:latest`
 
-1. O docker-compose DEVE conter comentários explicando cada serviço.
-2. Instruções para remover bloco GPU se não houver NVIDIA.
+WHEN exposing Ollama
+THE SYSTEM SHALL use port 11434
+
+WHEN persisting Ollama models
+THE SYSTEM SHALL use a named volume `ollama_data`
+
+WHEN NVIDIA GPU is available
+THE SYSTEM SHALL support GPU acceleration via `deploy.resources` block
+
+WHEN no GPU is available
+THE SYSTEM SHALL fall back to CPU execution
+
+WHEN Ollama stops unexpectedly
+THE SYSTEM SHALL restart automatically (unless-stopped policy)
+
+### Model Pull
+
+WHEN starting the infrastructure
+THE SYSTEM SHALL run a one-shot `ollama-pull` service that downloads models
+
+WHEN configuring which models to download
+THE SYSTEM SHALL read from `OLLAMA_CHAT_MODEL` (default: `qwen3`) and `OLLAMA_EMBEDDING_MODEL` (default: `nomic-embed-text`)
+
+WHEN downloading models
+THE SYSTEM SHALL wait for Ollama to be available before pulling
+
+WHEN model download completes
+THE SYSTEM SHALL NOT restart (restart policy: no)
+
+### Profiles
+
+WHEN using profile `full`
+THE SYSTEM SHALL include containerized `backend` and `frontend` services
+
+WHEN running `docker compose up -d` without profile
+THE SYSTEM SHALL start only infrastructure (PostgreSQL + Ollama)
+
+WHEN running `docker compose --profile full up -d`
+THE SYSTEM SHALL start all services including application containers
+
+WHEN starting the backend container
+THE SYSTEM SHALL expose port 8080 and depend on postgres (service_healthy)
+
+WHEN starting the frontend container
+THE SYSTEM SHALL expose port 3000 and depend on backend
+
+### Configurabilidade
+
+WHEN setting credentials for development
+THE SYSTEM SHALL provide defaults for all values
+
+WHEN a `.env` file is present
+THE SYSTEM SHALL read environment variables from it
+
+WHEN configuring secrets
+THE SYSTEM SHALL always allow override via environment variables (no hardcoded secrets without override)
+
+### Documentação Inline
+
+WHEN writing docker-compose.yml
+THE SYSTEM SHALL include comments explaining each service
+
+WHEN GPU support is configured
+THE SYSTEM SHALL include instructions for removing the GPU block if NVIDIA is not available

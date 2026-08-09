@@ -2,55 +2,97 @@
 
 ## Introduction
 
-Esta spec cobre a reestruturação do backend para funcionar dentro do monorepo (diretório `backend/`), a externalização de configurações (Ollama, RAG, datasource), remoção do frontend estático, configuração de CORS, e preparação para a Knowledge Platform.
+Reestruturação do backend para funcionar dentro do monorepo (diretório `backend/`), externalização de configurações (Ollama, RAG, datasource), remoção do frontend estático, configuração de CORS, e preparação para a Knowledge Platform.
 
 ---
 
 ## Requirements
 
-### Requirement 1: Reestruturação para Monorepo
+### Reestruturação para Monorepo
 
-1. Todo o código Spring Boot (pom.xml, mvnw, src/, .mvn/) DEVE residir em `backend/`.
-2. O comando `cd backend && ./mvnw compile` DEVE funcionar sem erros.
-3. Os testes existentes DEVEM continuar passando após a movimentação.
+WHEN the backend code is organized in the monorepo
+THE SYSTEM SHALL place all Spring Boot files (pom.xml, mvnw, mvnw.cmd, .mvn/, src/) inside `backend/`
 
-### Requirement 2: Remoção do Frontend Estático
+WHEN a developer runs `cd backend && ./mvnw compile`
+THE SYSTEM SHALL compile without errors
 
-1. O diretório `src/main/resources/static/` DEVE ser removido do backend.
-2. O `SecurityConfig` DEVE remover permissões para recursos estáticos (`/`, `/index.html`, `/chat.html`, `/css/**`, `/js/**`).
-3. O backend DEVE ser uma API REST pura (não serve HTML).
+WHEN the backend is moved to the `backend/` directory
+THE SYSTEM SHALL ensure all existing tests continue passing
 
-### Requirement 3: Configuração CORS
+### Remoção do Frontend Estático
 
-1. O backend DEVE configurar CORS para permitir requests do frontend React.
-2. As origens permitidas DEVEM ser configuráveis via variável de ambiente `CORS_ALLOWED_ORIGINS`.
-3. Default: `http://localhost:5173,http://localhost:3000`.
-4. CORS DEVE permitir: GET, POST, PUT, DELETE, OPTIONS.
-5. CORS DEVE permitir headers: Authorization, Content-Type.
+WHEN the backend is configured as a pure REST API
+THE SYSTEM SHALL remove the `src/main/resources/static/` directory
 
-### Requirement 4: Externalização do Ollama
+WHEN the SecurityConfig is updated after static removal
+THE SYSTEM SHALL remove permissions for static resources (`/`, `/index.html`, `/chat.html`, `/css/**`, `/js/**`)
 
-1. A URL do Ollama DEVE ser configurável: `OLLAMA_BASE_URL` (default: `http://localhost:11434`).
-2. O modelo de chat DEVE ser configurável: `OLLAMA_CHAT_MODEL` (default: `qwen3`).
-3. O modelo de embedding DEVE ser configurável: `OLLAMA_EMBEDDING_MODEL` (default: `nomic-embed-text`).
-4. O EmbeddingModel DEVE usar Ollama em vez de AllMiniLmL6V2 local.
-5. A dimensão do vetor DEVE ser ajustada para o modelo configurado (768 para nomic-embed-text).
+WHEN a client requests HTML or static assets from the backend
+THE SYSTEM SHALL NOT serve any HTML content (pure REST API)
 
-### Requirement 5: Externalização do RAG
+### Configuração CORS
 
-1. Chunk size DEVE ser configurável: `RAG_CHUNK_SIZE` (default: 500).
-2. Chunk overlap DEVE ser configurável: `RAG_CHUNK_OVERLAP` (default: 50).
-3. Top-K DEVE ser configurável: `RAG_TOP_K` (default: 5).
-4. Similarity threshold DEVE ser configurável: `RAG_SIMILARITY_THRESHOLD` (default: 0.6).
-5. O `DocumentIngestionService` e `UserScopedContentRetrieverFactory` DEVEM usar essas propriedades em vez de constantes hardcoded.
+WHEN the frontend React app makes requests to the backend
+THE SYSTEM SHALL allow cross-origin requests via CORS configuration
 
-### Requirement 6: Externalização do Datasource
+WHEN configuring allowed origins
+THE SYSTEM SHALL read from environment variable `CORS_ALLOWED_ORIGINS` with default `http://localhost:5173,http://localhost:3000`
 
-1. Host, porta, nome, usuário e senha do banco DEVEM ser configuráveis via variáveis de ambiente: `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
-2. Defaults: localhost, 5432, ragchatbot, raguser, ragpass.
+WHEN processing CORS requests
+THE SYSTEM SHALL allow methods GET, POST, PUT, DELETE, OPTIONS
 
-### Requirement 7: Backward Compatibility
+WHEN processing CORS requests
+THE SYSTEM SHALL allow headers Authorization and Content-Type
 
-1. Todos os endpoints existentes DEVEM continuar funcionando: `/api/auth/*`, `/api/chat`, `/api/conversations/*`, `/api/documents/upload`.
-2. Todos os testes existentes DEVEM passar.
-3. O schema do banco (V1–V5) NÃO DEVE ser alterado.
+### Externalização do Ollama
+
+WHEN configuring the Ollama connection
+THE SYSTEM SHALL read the base URL from `OLLAMA_BASE_URL` with default `http://localhost:11434`
+
+WHEN configuring the chat model
+THE SYSTEM SHALL read from `OLLAMA_CHAT_MODEL` with default `qwen3`
+
+WHEN configuring the embedding model
+THE SYSTEM SHALL read from `OLLAMA_EMBEDDING_MODEL` with default `nomic-embed-text`
+
+WHEN creating the EmbeddingModel bean
+THE SYSTEM SHALL use Ollama instead of AllMiniLmL6V2 local model
+
+WHEN using nomic-embed-text as embedding model
+THE SYSTEM SHALL set vector dimension to 768
+
+### Externalização do RAG
+
+WHEN configuring chunk size
+THE SYSTEM SHALL read from `RAG_CHUNK_SIZE` with default 500
+
+WHEN configuring chunk overlap
+THE SYSTEM SHALL read from `RAG_CHUNK_OVERLAP` with default 50
+
+WHEN configuring top-k results
+THE SYSTEM SHALL read from `RAG_TOP_K` with default 5
+
+WHEN configuring similarity threshold
+THE SYSTEM SHALL read from `RAG_SIMILARITY_THRESHOLD` with default 0.6
+
+WHEN DocumentIngestionService and UserScopedContentRetrieverFactory process documents
+THE SYSTEM SHALL use externalized properties instead of hardcoded constants
+
+### Externalização do Datasource
+
+WHEN configuring the database connection
+THE SYSTEM SHALL read host, port, name, user and password from `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`
+
+WHEN no environment variables are set
+THE SYSTEM SHALL use defaults: localhost, 5432, ragchatbot, raguser, ragpass
+
+### Backward Compatibility
+
+WHEN the restructuring is complete
+THE SYSTEM SHALL ensure all existing endpoints continue working (`/api/auth/*`, `/api/chat`, `/api/conversations/*`, `/api/documents/upload`)
+
+WHEN running the test suite after restructuring
+THE SYSTEM SHALL pass all existing tests
+
+WHEN validating the database schema
+THE SYSTEM SHALL NOT alter migrations V1–V5

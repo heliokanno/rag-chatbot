@@ -1,5 +1,7 @@
 # Design: Backend Project Setup
 
+Status: **COMPLETED**
+
 ## Overview
 
 Reestruturação do projeto Spring Boot para funcionar como API REST pura dentro do diretório `backend/` do monorepo. Externalização completa de configurações e preparação para a Knowledge Platform.

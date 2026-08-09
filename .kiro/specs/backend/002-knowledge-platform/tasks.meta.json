@@ -1,0 +1,831 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Criar `knowledge/domain/KnowledgeDomain.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306975644
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307027691
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307086105
+      }
+    ],
+    "1.2 Criar `knowledge/domain/KnowledgeCategory.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306975976
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307094203
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307164569
+      }
+    ],
+    "1.3 Criar `knowledge/domain/KnowledgeSourceType.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306976102
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307168843
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307234339
+      }
+    ],
+    "1.4 Criar `knowledge/prompt/ConfidenceLevel.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306976513
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307238607
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307301418
+      }
+    ],
+    "2.1 Criar `domain/entity/KnowledgeDocument.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306976681
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307309732
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307390442
+      }
+    ],
+    "2.2 Criar `infrastructure/persistence/KnowledgeDocumentRepository.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306976832
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307394583
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307458734
+      }
+    ],
+    "2.3 Criar migration `V7__create_knowledge_documents_table.sql`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306976976
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307462913
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307526202
+      }
+    ],
+    "2.4 Configurar bean `knowledgeEmbeddingStore` em `infrastructure/config/` (tabela `knowledge_embeddings`, 768 dims)": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306977219
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307530382
+      },
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307584350
+      }
+    ],
+    "3.1 Criar `application/dto/KnowledgeIngestResponse.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306977398
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308451601
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308568118
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308670065
+      }
+    ],
+    "3.2 Criar `application/dto/KnowledgeQueryRequest.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306977526
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308451725
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308569408
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308671285
+      }
+    ],
+    "3.3 Criar `application/dto/KnowledgeQueryResponse.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306977731
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308451844
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308570421
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308672360
+      }
+    ],
+    "3.4 Criar `application/dto/SourceInfo.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306977866
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308451930
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308571462
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308673424
+      }
+    ],
+    "4.1 Criar `knowledge/ingest/MetadataExtractor.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306978003
+      }
+    ],
+    "4.2 Criar `knowledge/ingest/DocumentChunker.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306978147
+      }
+    ],
+    "4.3 Criar `knowledge/ingest/IngestionPipeline.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306978348
+      }
+    ],
+    "4.4 Criar `entrypoint/rest/KnowledgeIngestController.java` (POST /api/knowledge/ingest)": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306978550
+      }
+    ],
+    "5.1 Criar `knowledge/retrieval/KnowledgeRetriever.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306978682
+      }
+    ],
+    "5.2 Criar `knowledge/retrieval/ContextBuilder.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306978830
+      }
+    ],
+    "5.3 Criar `knowledge/prompt/PromptBuilder.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306979044
+      }
+    ],
+    "6.1 Criar `application/service/KnowledgeQueryService.java`": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306979278
+      }
+    ],
+    "6.2 Criar `entrypoint/rest/RagQueryController.java` (POST /api/rag/query)": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306979442
+      }
+    ],
+    "6.3 Criar `entrypoint/rest/ProjectQueryController.java` (POST /api/project/query)": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306979612
+      }
+    ],
+    "6.4 Criar `entrypoint/rest/DeveloperQueryController.java` (POST /api/developer/query)": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306979837
+      }
+    ],
+    "7.1 Adicionar logging estruturado no pipeline (KnowledgeQueryService, KnowledgeRetriever, IngestionPipeline)": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306979963
+      }
+    ],
+    "8.1 Atualizar SecurityConfig em `infrastructure/security/` para proteger novos endpoints": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306980098
+      }
+    ],
+    "9.1 Testes unitários: IngestionPipeline, DocumentChunker, MetadataExtractor": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306980199
+      }
+    ],
+    "9.2 Testes unitários: KnowledgeRetriever, ContextBuilder, PromptBuilder": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306980416
+      }
+    ],
+    "9.3 Testes de controller: KnowledgeIngestController, RagQueryController": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306980549
+      }
+    ],
+    "9.4 Teste de integração: fluxo completo ingest → query com Testcontainers": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786306980691
+      }
+    ],
+    "1. Knowledge Domain Model": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307301651
+      }
+    ],
+    "2. Entity e Migration": [
+      {
+        "executionId": "4862ae8c-9121-4c5b-b08e-01534bc28699",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786307584663
+      }
+    ],
+    "2.1 Mover `knowledge/domain/KnowledgeDomain.java` → `domain/KnowledgeDomain.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308450976
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308458844
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308557240
+      }
+    ],
+    "2.2 Mover `knowledge/domain/KnowledgeCategory.java` → `domain/KnowledgeCategory.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308451147
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308459700
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308558589
+      }
+    ],
+    "2.3 Mover `knowledge/domain/KnowledgeSourceType.java` → `domain/KnowledgeSourceType.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308451302
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308460593
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308559902
+      }
+    ],
+    "2.4 Mover `knowledge/prompt/ConfidenceLevel.java` → `domain/ConfidenceLevel.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308451391
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308461421
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308560943
+      }
+    ],
+    "2.5 Atualizar imports em `KnowledgeDocument.java` e `KnowledgeDocumentRepository.java` para usar novo package `domain` e remover diretório `knowledge/` (antigo pacote top-level) após mover todos os arquivos": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308451480
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308566727
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308668523
+      }
+    ],
+    "4.1 Criar `application/service/MetadataExtractor.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452097
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308683675
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308807830
+      }
+    ],
+    "4.2 Criar `application/service/DocumentChunker.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452191
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308685076
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308809127
+      }
+    ],
+    "4.3 Criar `application/service/KnowledgeIngestionService.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452280
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308819685
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309112482
+      }
+    ],
+    "5. Checkpoint - Verificar ingestion pipeline": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452365
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309889137
+      }
+    ],
+    "6.1 Criar `application/service/KnowledgeRetriever.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452452
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308821182
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309114083
+      }
+    ],
+    "6.2 Criar `application/service/ContextBuilder.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452556
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309119237
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309280177
+      }
+    ],
+    "6.3 Criar `application/service/PromptBuilder.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452695
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309120625
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309281611
+      }
+    ],
+    "7.1 Criar `application/service/KnowledgeQueryService.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452786
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309288246
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309467947
+      }
+    ],
+    "7.2 Criar `entrypoint/rest/KnowledgeIngestController.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452876
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309474602
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309668213
+      }
+    ],
+    "7.3 Criar `entrypoint/rest/RagQueryController.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308452966
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309476258
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309668333
+      }
+    ],
+    "7.4 Criar `entrypoint/rest/ProjectQueryController.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308453044
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309477395
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309665315
+      }
+    ],
+    "7.5 Criar `entrypoint/rest/DeveloperQueryController.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308453129
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309478446
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309666659
+      }
+    ],
+    "8. Checkpoint - Verificar query pipeline end-to-end": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308453293
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309890531
+      }
+    ],
+    "9.1 Adicionar logging estruturado em KnowledgeIngestionService": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308453383
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309676296
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309862671
+      }
+    ],
+    "9.2 Adicionar logging estruturado em KnowledgeQueryService e KnowledgeRetriever": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308453473
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309677595
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309864284
+      }
+    ],
+    "10.1 Atualizar `infrastructure/security/SecurityConfig.java`": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308453561
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309674929
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309861158
+      }
+    ],
+    "11. Checkpoint - Build completo e revisão de segurança": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308453647
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309891055
+      }
+    ],
+    "13. Final Checkpoint - Todos os testes passam": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308453770
+      },
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309892178
+      }
+    ],
+    "2. Refatorar Domain Value Objects (mover de `knowledge/` para `domain/`)": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786308668745
+      }
+    ],
+    "4. Ingestion Pipeline Services": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309113735
+      }
+    ],
+    "6. Retrieval, Context e Prompt Services": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309282638
+      }
+    ],
+    "10. Security": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309862527
+      }
+    ],
+    "9. Observabilidade": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309864437
+      }
+    ],
+    "3. DTOs da Knowledge Platform": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309908062
+      }
+    ],
+    "7. Query Service e Controllers": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309909634
+      }
+    ],
+    "12.4 Testes unitários: KnowledgeQueryService": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309916141
+      }
+    ],
+    "12. Testes do Knowledge Pipeline": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309916415
+      }
+    ],
+    "12.2 Testes unitários: KnowledgeIngestionService": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309916723
+      }
+    ],
+    "12.3 Testes unitários: KnowledgeRetriever, ContextBuilder, PromptBuilder": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309918384
+      }
+    ],
+    "12.5 Testes de controller: KnowledgeIngestController, RagQueryController": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309918634
+      }
+    ],
+    "12.1 Testes unitários: MetadataExtractor, DocumentChunker": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309920142
+      }
+    ],
+    "12.6 Teste de integração: fluxo ingest → query com Testcontainers": [
+      {
+        "executionId": "295c1846-e9fa-4bb1-8847-9fd7318ab7b0",
+        "chatSessionId": "sess_d249117e-10e4-4b74-8706-394d30e96c23",
+        "timestamp": 1786309920782
+      }
+    ]
+  }
+}

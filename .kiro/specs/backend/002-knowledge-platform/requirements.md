@@ -10,80 +10,166 @@ Pré-requisito: `backend/001-project-setup` concluído.
 
 ## Requirements
 
-### Requirement 1: Knowledge Domains and Categories
+### Knowledge Domains and Categories
 
-1. O sistema DEVE suportar dois domínios iniciais: `PROJECT` e `DEVELOPMENT`.
-2. O domínio `PROJECT` DEVE possuir categorias: REQUIREMENTS, BUSINESS_RULES, USE_CASES, DOMAIN, FEATURES, WORKFLOWS, INTEGRATIONS, API, DATA_MODEL.
-3. O domínio `DEVELOPMENT` DEVE possuir categorias: ARCHITECTURE, SPECIFICATIONS, TECHNICAL_DECISIONS, SOURCE_CODE, DATABASE, MIGRATIONS, API, TESTS, INFRASTRUCTURE, CI_CD, DOCUMENTATION, GUIDELINES, CONFIGURATION.
-4. A arquitetura DEVE permitir adicionar novos domínios/categorias sem alteração de schema (enums extensíveis).
-5. Todo documento ingerido DEVE ser associado a um domínio e uma categoria.
+WHEN organizing knowledge in the system
+THE SYSTEM SHALL support two initial domains: `PROJECT` and `DEVELOPMENT`
 
-### Requirement 2: Knowledge Ingestion Pipeline
+WHEN a document belongs to the PROJECT domain
+THE SYSTEM SHALL allow categories: REQUIREMENTS, BUSINESS_RULES, USE_CASES, DOMAIN, FEATURES, WORKFLOWS, INTEGRATIONS, API, DATA_MODEL
 
-1. `POST /api/knowledge/ingest` DEVE aceitar upload com metadata: `domain`, `category`, `sourceType` (obrigatórios).
-2. Pipeline desacoplado: Loader → Parser → Metadata Extraction → Chunking → Embedding → Store.
-3. Tipos suportados: Markdown, TXT, PDF, DOCX (extensível).
-4. Chunking configurável via `RagProperties` (já externalizado na 001).
-5. Cada chunk DEVE ter metadata mínima: `domain`, `category`, `source`, `sourceType`, `fileName`, `filePath`, `user_id`, `createdAt`.
-6. Deduplicação por `user_id` + `filename` + `domain` + `category`.
-7. Retornar: `documentId`, `segmentCount`, `domain`, `category`.
-8. Metadata opcional aceita: `version`, `branch`, `commit`, `module`, `package`, `class`, `method`, `language`, `project`.
-9. `POST /api/documents/upload` existente DEVE continuar funcionando (backward compat).
+WHEN a document belongs to the DEVELOPMENT domain
+THE SYSTEM SHALL allow categories: ARCHITECTURE, SPECIFICATIONS, TECHNICAL_DECISIONS, SOURCE_CODE, DATABASE, MIGRATIONS, API, TESTS, INFRASTRUCTURE, CI_CD, DOCUMENTATION, GUIDELINES, CONFIGURATION
 
-### Requirement 3: Advanced Retrieval
+WHEN new domains or categories need to be added
+THE SYSTEM SHALL support extensible enums without schema alteration
 
-1. Busca vetorial com filtering por: `domain`, `category`, `sourceType`, `project`, `user_id`.
-2. `top-k` configurável (default da config, override por request).
-3. `similarity-threshold` configurável (default da config, override por request).
-4. Filtros opcionais — sem filtros busca em todo o conhecimento do usuário.
-5. Arquitetura que permita Hybrid Search futuro.
-6. Resultados incluem score de similaridade.
+WHEN a document is ingested
+THE SYSTEM SHALL require association with a domain and a category
 
-### Requirement 4: Context Builder
+### Knowledge Ingestion Pipeline
 
-1. Formatar cada trecho com origem: `[DOMAIN / CATEGORY]\nSource: filename (similarity: X.XX)\n\n<content>`.
-2. Ordenar por relevância (maior similaridade primeiro).
-3. Respeitar limite máximo de caracteres para o contexto.
-4. Componente desacoplado — reutilizável por diferentes endpoints.
+WHEN a user sends a POST request to `/api/knowledge/ingest`
+THE SYSTEM SHALL accept file upload with required metadata: `domain`, `category`, `sourceType`
 
-### Requirement 5: Prompt Builder
+WHEN processing an ingested document
+THE SYSTEM SHALL execute a decoupled pipeline: Loader → Parser → Metadata Extraction → Chunking → Embedding → Store
 
-1. Gerar prompt: SYSTEM INSTRUCTIONS + CONTEXT + QUESTION.
-2. Incluir guidelines de anti-hallucination no system prompt.
-3. System prompt configurável/parametrizado (não hardcoded).
-4. Genérico (não acoplado a idioma ou domínio).
+WHEN receiving a document for ingestion
+THE SYSTEM SHALL support types: Markdown, TXT, PDF, DOCX (extensible)
 
-### Requirement 6: Source Attribution
+WHEN chunking a document
+THE SYSTEM SHALL use configurable parameters from `RagProperties` (already externalized in 001)
 
-1. Respostas RAG DEVEM incluir campo `sources` com lista de fontes.
-2. Cada fonte: `fileName`, `domain`, `category`, `similarity`.
-3. Opcional: `filePath`, `sourceType`, `project`.
-4. Sem documentos relevantes → `sources` = lista vazia.
-5. Incluir `confidenceLevel`: KNOWN, INFERENCE, SUGGESTION, UNKNOWN.
+WHEN storing a chunk in the vector store
+THE SYSTEM SHALL include minimum metadata: `domain`, `category`, `source`, `sourceType`, `fileName`, `filePath`, `user_id`, `createdAt`
 
-### Requirement 7: Specialized Query Endpoints
+WHEN a user ingests a document with the same `user_id` + `filename` + `domain` + `category`
+THE SYSTEM SHALL deduplicate (replace existing)
 
-1. `POST /api/rag/query` — query genérica com filtros opcionais.
-2. `POST /api/project/query` — prioriza PROJECT, complementa com DEVELOPMENT.
-3. `POST /api/developer/query` — prioriza DEVELOPMENT, complementa com PROJECT.
-4. Request: `{ question, domains?, categories?, topK? }`.
-5. Response: `{ answer, confidenceLevel, sources }`.
-6. Sem filtros → busca em todo o conhecimento do usuário.
+WHEN ingestion completes successfully
+THE SYSTEM SHALL return `documentId`, `segmentCount`, `domain`, `category`
 
-### Requirement 8: Observability
+WHEN optional metadata is provided (version, branch, commit, module, package, class, method, language, project)
+THE SYSTEM SHALL include it in chunk metadata
 
-1. Logar eventos: QUERY_RECEIVED, EMBEDDING_CREATED, VECTOR_SEARCH_STARTED, DOCUMENTS_RETRIEVED, CONTEXT_BUILT, LLM_REQUEST_STARTED, LLM_RESPONSE_RECEIVED.
-2. Métricas: domain, categories, topK, retrievedDocuments, similarityScores, retrievalLatency, llmLatency, totalLatency.
-3. Não logar informações sensíveis.
+WHEN a user uploads via `POST /api/documents/upload` (existing endpoint)
+THE SYSTEM SHALL continue functioning as before (backward compatibility)
 
-### Requirement 9: Database
+### Advanced Retrieval
 
-1. Criar migration `V6__create_knowledge_documents_table.sql`.
-2. Criar tabela `knowledge_embeddings` com dimensão do modelo Ollama (768).
-3. Manter tabela `embeddings` antiga para backward compat.
+WHEN performing vector search
+THE SYSTEM SHALL support filtering by: `domain`, `category`, `sourceType`, `project`, `user_id`
 
-### Requirement 10: Security
+WHEN a query specifies topK
+THE SYSTEM SHALL override the default configuration value
 
-1. Novos endpoints DEVEM requerer autenticação JWT.
-2. Dados de conhecimento isolados por `user_id`.
-3. Secrets NÃO enviados ao LLM.
+WHEN a query specifies similarity threshold
+THE SYSTEM SHALL override the default configuration value
+
+WHEN no filters are specified in a query
+THE SYSTEM SHALL search across all knowledge belonging to the user
+
+WHEN designing the retrieval architecture
+THE SYSTEM SHALL allow future addition of Hybrid Search
+
+WHEN returning search results
+THE SYSTEM SHALL include similarity score for each result
+
+### Context Builder
+
+WHEN formatting context for the LLM
+THE SYSTEM SHALL include origin: `[DOMAIN / CATEGORY]\nSource: filename (similarity: X.XX)\n\n<content>`
+
+WHEN ordering context segments
+THE SYSTEM SHALL sort by relevance (highest similarity first)
+
+WHEN building context
+THE SYSTEM SHALL respect a maximum character limit
+
+WHEN used by different endpoints
+THE SYSTEM SHALL operate as a decoupled, reusable component
+
+### Prompt Builder
+
+WHEN generating a prompt
+THE SYSTEM SHALL structure as: SYSTEM INSTRUCTIONS + CONTEXT + QUESTION
+
+WHEN including system instructions
+THE SYSTEM SHALL embed anti-hallucination guidelines
+
+WHEN configuring the system prompt
+THE SYSTEM SHALL support parametrization (not hardcoded)
+
+WHEN generating prompts
+THE SYSTEM SHALL remain generic (not coupled to language or domain)
+
+### Source Attribution
+
+WHEN returning a RAG response
+THE SYSTEM SHALL include a `sources` field with the list of sources used
+
+WHEN listing a source
+THE SYSTEM SHALL include: `fileName`, `domain`, `category`, `similarity`
+
+WHEN source details are available
+THE SYSTEM SHALL optionally include: `filePath`, `sourceType`, `project`
+
+WHEN no relevant documents are found
+THE SYSTEM SHALL return `sources` as an empty list
+
+WHEN classifying the response
+THE SYSTEM SHALL include `confidenceLevel`: KNOWN, INFERENCE, SUGGESTION, or UNKNOWN
+
+### Specialized Query Endpoints
+
+WHEN a user sends a POST request to `/api/rag/query`
+THE SYSTEM SHALL perform a generic query with optional filters
+
+WHEN a user sends a POST request to `/api/project/query`
+THE SYSTEM SHALL prioritize PROJECT domain, complementing with DEVELOPMENT
+
+WHEN a user sends a POST request to `/api/developer/query`
+THE SYSTEM SHALL prioritize DEVELOPMENT domain, complementing with PROJECT
+
+WHEN receiving a query request
+THE SYSTEM SHALL accept body: `{ question, domains?, categories?, topK? }`
+
+WHEN returning a query response
+THE SYSTEM SHALL return: `{ answer, confidenceLevel, sources }`
+
+WHEN no filters are provided in the request
+THE SYSTEM SHALL search across all user knowledge
+
+### Observability
+
+WHEN processing a RAG query
+THE SYSTEM SHALL log events: QUERY_RECEIVED, EMBEDDING_CREATED, VECTOR_SEARCH_STARTED, DOCUMENTS_RETRIEVED, CONTEXT_BUILT, LLM_REQUEST_STARTED, LLM_RESPONSE_RECEIVED
+
+WHEN logging metrics
+THE SYSTEM SHALL record: domain, categories, topK, retrievedDocuments, similarityScores, retrievalLatency, llmLatency, totalLatency
+
+WHEN logging
+THE SYSTEM SHALL NOT include sensitive information
+
+### Database
+
+WHEN setting up the knowledge platform database
+THE SYSTEM SHALL create migration `V7__create_knowledge_documents_table.sql`
+
+WHEN storing knowledge embeddings
+THE SYSTEM SHALL use a separate table `knowledge_embeddings` with dimension 768 (Ollama model)
+
+WHEN updating the database
+THE SYSTEM SHALL maintain the existing `embeddings` table for backward compatibility
+
+### Security
+
+WHEN a user accesses knowledge platform endpoints
+THE SYSTEM SHALL require JWT authentication
+
+WHEN a user queries knowledge
+THE SYSTEM SHALL isolate data by `user_id`
+
+WHEN sending context to the LLM
+THE SYSTEM SHALL NOT include secrets

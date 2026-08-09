@@ -4,46 +4,65 @@ Pré-requisito: `frontend/001-project-setup` concluído.
 
 ## Tasks
 
-- [ ] 1. Types e Services
-  - [ ] 1.1 Criar `types/chat.ts`, `types/knowledge.ts`, `types/query.ts`
-  - [ ] 1.2 Criar `services/chatService.ts`
-  - [ ] 1.3 Criar `services/knowledgeService.ts`
-  - [ ] 1.4 Criar `services/queryService.ts`
-  - _Requirements: 6.1, 6.2, 6.3, 6.4_
+- [ ] 1. Domain Layer
+  - [ ] 1.1 Criar `domain/entities/Conversation.ts` (Conversation, Message)
+  - [ ] 1.2 Criar `domain/entities/KnowledgeDocument.ts`
+  - [ ] 1.3 Criar `domain/entities/QueryResponse.ts` (QueryResponse, SourceInfo, ConfidenceLevel)
+  - [ ] 1.4 Criar `domain/contracts/ChatRepository.ts`
+  - [ ] 1.5 Criar `domain/contracts/KnowledgeRepository.ts`
+  - [ ] 1.6 Criar `domain/contracts/QueryRepository.ts`
+  - _Requirements: API Integration (Infrastructure Layer)_
 
-- [ ] 2. Chat Page
-  - [ ] 2.1 Criar `hooks/useChat.ts`
-  - [ ] 2.2 Criar `components/Chat/ChatMessage.tsx`
-  - [ ] 2.3 Criar `components/Chat/ChatInput.tsx`
-  - [ ] 2.4 Criar `components/Chat/ChatHistory.tsx`
-  - [ ] 2.5 Criar `components/Chat/ConversationList.tsx`
-  - [ ] 2.6 Criar `pages/ChatPage.tsx`
-  - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9_
+- [ ] 2. Application Layer (Use Cases)
+  - [ ] 2.1 Criar `application/chat/SendMessageUseCase.ts`
+  - [ ] 2.2 Criar `application/chat/ListConversationsUseCase.ts`
+  - [ ] 2.3 Criar `application/chat/DeleteConversationUseCase.ts`
+  - [ ] 2.4 Criar `application/knowledge/IngestDocumentUseCase.ts`
+  - [ ] 2.5 Criar `application/knowledge/ListDocumentsUseCase.ts`
+  - [ ] 2.6 Criar `application/query/RagQueryUseCase.ts`
+  - [ ] 2.7 Criar `application/query/ProjectQueryUseCase.ts`
+  - [ ] 2.8 Criar `application/query/DeveloperQueryUseCase.ts`
+  - _Requirements: API Integration (Infrastructure Layer)_
 
-- [ ] 3. Knowledge Page
-  - [ ] 3.1 Criar `hooks/useKnowledge.ts`
-  - [ ] 3.2 Criar `components/Knowledge/UploadForm.tsx`
-  - [ ] 3.3 Criar `components/Knowledge/DocumentList.tsx`
-  - [ ] 3.4 Criar `components/Knowledge/DomainFilter.tsx`
-  - [ ] 3.5 Criar `pages/KnowledgePage.tsx`
-  - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7_
+- [ ] 3. Infrastructure Layer (Repositories)
+  - [ ] 3.1 Criar `infrastructure/repositories/ChatRepositoryImpl.ts`
+  - [ ] 3.2 Criar `infrastructure/repositories/KnowledgeRepositoryImpl.ts`
+  - [ ] 3.3 Criar `infrastructure/repositories/QueryRepositoryImpl.ts`
+  - _Requirements: API Integration (Infrastructure Layer)_
 
-- [ ] 4. Query Page
-  - [ ] 4.1 Criar `hooks/useQuery.ts`
-  - [ ] 4.2 Criar `components/Query/QueryForm.tsx`
-  - [ ] 4.3 Criar `components/Query/ResponseDisplay.tsx` (com confidence badges)
-  - [ ] 4.4 Criar `components/Query/SourceList.tsx`
-  - [ ] 4.5 Criar `pages/QueryPage.tsx`
-  - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7_
+- [ ] 4. Chat Feature (Presentation)
+  - [ ] 4.1 Criar `presentation/chat/hooks/useChat.ts` (TanStack Query hooks)
+  - [ ] 4.2 Criar `presentation/chat/components/ChatMessage.tsx`
+  - [ ] 4.3 Criar `presentation/chat/components/ChatInput.tsx` (React Hook Form + Zod)
+  - [ ] 4.4 Criar `presentation/chat/components/ChatHistory.tsx`
+  - [ ] 4.5 Criar `presentation/chat/components/ConversationList.tsx`
+  - [ ] 4.6 Criar `presentation/chat/pages/ChatPage.tsx`
+  - _Requirements: Chat Page_
 
-- [ ] 5. Navegação e Layout
-  - [ ] 5.1 Atualizar Sidebar com links: Chat, Knowledge, Query
-  - [ ] 5.2 Atualizar rotas em App.tsx
-  - [ ] 5.3 Garantir responsividade em todas as páginas
-  - _Requirements: 4.1, 4.2, 4.3, 5.1, 5.2, 5.3_
+- [ ] 5. Knowledge Feature (Presentation)
+  - [ ] 5.1 Criar `presentation/knowledge/hooks/useKnowledge.ts` (TanStack Query hooks)
+  - [ ] 5.2 Criar `presentation/knowledge/components/UploadForm.tsx` (React Hook Form + Zod)
+  - [ ] 5.3 Criar `presentation/knowledge/components/DocumentList.tsx`
+  - [ ] 5.4 Criar `presentation/knowledge/components/DomainFilter.tsx`
+  - [ ] 5.5 Criar `presentation/knowledge/pages/KnowledgePage.tsx`
+  - _Requirements: Knowledge Management Page_
 
-- [ ] 6. Testes
-  - [ ] 6.1 Instalar e configurar MSW
-  - [ ] 6.2 Testes de componente: ChatInput, UploadForm, QueryForm, SourceList
-  - [ ] 6.3 Testes de hook: useChat, useKnowledge, useQuery
-  - _Requirements: 7.1, 7.2, 7.3, 7.4_
+- [ ] 6. Query Feature (Presentation)
+  - [ ] 6.1 Criar `presentation/query/hooks/useQuery.ts` (TanStack Query mutation)
+  - [ ] 6.2 Criar `presentation/query/components/QueryForm.tsx` (React Hook Form + Zod)
+  - [ ] 6.3 Criar `presentation/query/components/ResponseDisplay.tsx` (confidence badges)
+  - [ ] 6.4 Criar `presentation/query/components/SourceList.tsx`
+  - [ ] 6.5 Criar `presentation/query/pages/QueryPage.tsx`
+  - _Requirements: Query Page_
+
+- [ ] 7. Navegação e Layout
+  - [ ] 7.1 Atualizar Sidebar com links: Chat, Knowledge, Query
+  - [ ] 7.2 Atualizar rotas em App.tsx
+  - [ ] 7.3 Garantir responsividade em todas as páginas
+  - _Requirements: Navigation, Responsividade_
+
+- [ ] 8. Testes
+  - [ ] 8.1 Instalar e configurar MSW
+  - [ ] 8.2 Testes de componente: ChatInput, UploadForm, QueryForm, SourceList
+  - [ ] 8.3 Testes de hook: useChat, useKnowledge, useQuery
+  - _Requirements: Testes_

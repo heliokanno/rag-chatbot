@@ -1,0 +1,343 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Mover pom.xml, mvnw, mvnw.cmd, .mvn/, src/, .jqwik-database para backend/": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302623627
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302801453
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302837659
+      }
+    ],
+    "1.2 Verificar que `cd backend && ./mvnw compile` funciona": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302624448
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302842425
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302884006
+      }
+    ],
+    "2.1 Deletar `backend/src/main/resources/static/`": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302624909
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302891860
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302911804
+      }
+    ],
+    "2.2 Atualizar SecurityConfig (remover permissões de recursos estáticos)": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302625325
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302916372
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302966926
+      }
+    ],
+    "3.1 Criar `config/CorsConfig.java`": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302625567
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302975510
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303117916
+      }
+    ],
+    "3.2 Adicionar property `cors.allowed-origins` no application.yml": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302625810
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303121656
+      },
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303156980
+      }
+    ],
+    "4.1 Criar/refatorar `config/OllamaConfig.java` com beans EmbeddingModel via Ollama": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302626123
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303241472
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303406347
+      }
+    ],
+    "4.2 Remover dependência/bean de AllMiniLmL6V2EmbeddingModel": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302626289
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303410417
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303492325
+      }
+    ],
+    "4.3 Atualizar application.yml com seção `ollama`": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302626644
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303496605
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303505012
+      }
+    ],
+    "4.4 Atualizar PgVectorEmbeddingStore para dimensão 768": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302626809
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303509407
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303552427
+      }
+    ],
+    "5.1 Criar `config/RagProperties.java` com @ConfigurationProperties": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302626985
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303557160
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303650550
+      }
+    ],
+    "5.2 Atualizar application.yml com seção `rag`": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302627395
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303654523
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303684299
+      }
+    ],
+    "5.3 Refatorar DocumentIngestionService para usar RagProperties": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302627589
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303688397
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303920934
+      }
+    ],
+    "5.4 Refatorar UserScopedContentRetrieverFactory para usar RagProperties": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302627708
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303925353
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304038404
+      }
+    ],
+    "6.1 Atualizar application.yml com variáveis DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302627835
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304043144
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304072819
+      }
+    ],
+    "7.1 Executar todos os testes: `cd backend && ./mvnw test`": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302628121
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304077756
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304238296
+      }
+    ],
+    "7.2 Corrigir eventuais falhas de path ou configuração": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302628253
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304243198
+      },
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304549242
+      }
+    ],
+    "1. Mover arquivos para `backend/`": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302884141
+      }
+    ],
+    "2. Remover frontend estático": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786302967047
+      }
+    ],
+    "3. Configurar CORS": [
+      {
+        "executionId": "4ede1f91-5283-402e-8494-9c3b95b9d0f4",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303157118
+      }
+    ],
+    "4. Externalizar configuração do Ollama": [
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786303552670
+      }
+    ],
+    "5. Externalizar configuração do RAG": [
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304038556
+      }
+    ],
+    "6. Externalizar datasource": [
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304072954
+      }
+    ],
+    "7. Verificar backward compatibility": [
+      {
+        "executionId": "535f806e-3b08-4055-89ee-c582aacfdee8",
+        "chatSessionId": "sess_ca1c99fa-58c9-4870-9f9f-52555857ecb3",
+        "timestamp": 1786304549473
+      }
+    ]
+  }
+}
