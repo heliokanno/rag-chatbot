@@ -1,0 +1,45 @@
+# === Backend (Java / Spring Boot / Maven) ===
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+backend/*.iml
+backend/.jqwik-database
+
+# === Frontend (React / Node) ===
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.production.local
+
+# === Docker ===
+docker/.env
+
+# === IDE ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# === OS ===
+Thumbs.db
+.DS_Store
+
+# === Logs ===
+*.log
+logs/
+
+# === Environment ===
+.env
+.env.local
+.env.*.local
+
+# === Java ===
+*.class
+*.jar
+*.war
+hs_err_pid*
+
+# === Build ===
+build/
+out/
